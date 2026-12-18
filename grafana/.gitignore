@@ -1,0 +1,7 @@
+
+venv/
+.venv/
+mode_modules/
+__pycache__/
+.env
+*.pyc

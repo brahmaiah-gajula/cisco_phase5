@@ -1,0 +1,24 @@
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./kubernetes/prometheus-local.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+  grafana:
+    image: grafana/grafana:12.1.0
+    depends_on:
+      - prometheus
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./kubernetes/grafana-local/datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+      - ./kubernetes/grafana-local/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml:ro
+      - ./kubernetes/grafana-local/dashboards:/var/lib/grafana/dashboards:ro
+
+volumes:
+  prometheus-data:
